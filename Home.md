@@ -28,13 +28,13 @@ I've learned a _ton_ along the way and even added support for platform combinati
 
 Here are the highlights of things I learned in the past week:
 
-* You can easily serve multiple architectures under the same tag (`dbatools/sqlinstance:latest`), like x86, x64 and ARM.
+* You can [easily serve](https://www.docker.com/blog/multi-arch-build-and-images-the-simple-way/) multiple architectures under the same tag (`dbatools/sqlinstance:latest`), like x86, x64 and ARM.
 * Everything you do on a container before pushing it out to Docker Hub increases the size, including deleting a file because that instruction is kept in a layer. This makes it easy to bloat an image but there are ways around that.
 * SQL Server Edge, which runs on ARM systems like Apple M1 and Raspberry pi, doesn't support `sqlcmd` yet but it does support PowerShell and [go](https://github.com/microsoft/go-sqlcmd/).
 * [/var/opt/mssql/mssql.conf](https://docs.microsoft.com/en-us/sql/linux/sql-server-linux-configure-mssql-conf#mssql-conf-format) is awesome and can replace a lot of manual config settings.
 * Using COPY is safer than ADD, but ADD is used a lot in tutorials.
 * The last command in a Dockerfile should be an ENTRYPOINT and not a CMD. It makes it easier for end-user to interact in a way that I don't understand just yet.
-* `docker-compose` is out and `docker compose` is in
+* `docker-compose` is out and `docker compose` is in, but `docker compose` only works on systems that support Docker Desktop for now. This means it is not yet available on Linux.
 * Environmental variables always don't work *inside* the container, so you need to [import them](https://github.com/potatoqualitee/docker/blob/main/sqlinstance/scripts/start-sql.sh#L1)
 * SQL Server [does not have the ability](https://github.com/microsoft/mssql-docker/issues/2) to execute a script on startup.
 * Mounting volumes may not work as expected on macOS, but [stackoverflow](https://stackoverflow.com/questions/55667800/mac-docker-volume-mount-using-osxfs-not-working) has a solution.
@@ -64,11 +64,37 @@ mssql-node-docker-demo-app](https://github.com/twright-msft/mssql-node-docker-de
 
 ## Tips and Tricks
 
+### Push different architecture builds under the same tag
+
+Here's how I made `dbatools/sqlinstance:latest` available for both amd64 (x64) and arm64.
+
+```shell
+# create arm64 image on an Apple M1 and push it out to docker hub
+docker push dbatools/sqlinstance:latest-arm64
+```
+
+```shell
+# do the same on my Windows machine but use the `amd64` tag
+docker push dbatools/sqlinstance:latest-amd64
+
+# Remove manifest cache just in case
+Remove-Item $HOME/.docker/manifests -Recurse -Force
+
+# Create manifests that support  multiple architectures
+docker manifest create dbatools/sqlinstance:latest --amend dbatools/sqlinstance:latest-amd64 --amend dbatools/sqlinstance:latest-arm64
+
+# view it if you want
+docker manifest inspect docker.io/dbatools/sqlinstance:latest
+
+# push out to docker and purge the old image
+docker manifest push docker.io/dbatools/sqlinstance:latest --purge
+```
+
 ### Directly copy files and directories from any image
 
-You can easily grab specific files [from any image](https://stackoverflow.com/a/59485924/2610398).
+You can easily [grab specific files](https://stackoverflow.com/a/59485924/2610398) from any image.
 
-Here's how I compiled sqlcmd on go. Though I'm unsure which of these COPYs I used for ARM64, so I'm leaving both.
+Here's how I compiled sqlcmd on go using the files in `/usr/local/go` on go's main image. I'm unsure which of these COPYs I used for ARM64, so I'm leaving both until I test it.
 
 ```
 COPY --from=golang:1.13-alpine /usr/local/go/ /usr/local/go/
@@ -83,7 +109,8 @@ popd
 /tmp/sqlcmd
 ```
 
-Grab `pwsh` for ARM64 from the dotnet sdk container, as there's no powershell tag yet for arm64
+Here's how I got `pwsh` for ARM64. I got it from the dotnet sdk container, as there's no powershell tag yet for arm64
+
 ```
 COPY --from=mcr.microsoft.com/powershell:7.2.0-arm32v7-ubuntu-bionic-20211116 /opt/microsoft/powershell /tmp
 ```
