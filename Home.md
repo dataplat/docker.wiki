@@ -38,7 +38,7 @@ Here are the highlights of things I learned in the past week:
 * Environmental variables always don't work *inside* the container, so you need to [import them](https://github.com/potatoqualitee/docker/blob/main/sqlinstance/scripts/start-sql.sh#L1)
 * SQL Server [does not have the ability](https://github.com/microsoft/mssql-docker/issues/2) to execute a script on startup.
 * Mounting volumes may not work as expected on macOS, but [stackoverflow](https://stackoverflow.com/questions/55667800/mac-docker-volume-mount-using-osxfs-not-working) has a solution.
-* Be careful when building using `docker compose` from any directory outside of your repo. It adds files from your current working directory, so, for instance, don't execute from your $home directory. You can [read more here](https://ioactive.com/guest-blog-docker-hub-scanner-matias-sequeira/).
+* Be careful when building using `docker compose` from any directory outside of your repo. It adds files from the specified context, which is often your current working directory, so, for instance, don't execute from your $home directory. You can [read more here](https://ioactive.com/guest-blog-docker-hub-scanner-matias-sequeira/).
 * VOLUMEs are tricky and if you don't do them right, you can end up leaving a lot of garbage for your end-users.
 
 ![image](https://user-images.githubusercontent.com/8278033/143769486-78fdb5ce-34a0-4c2a-93bc-eb68addad725.png)
@@ -97,8 +97,7 @@ You can easily [grab specific files](https://stackoverflow.com/a/59485924/261039
 Here's how I compiled sqlcmd on go using the files in `/usr/local/go` on go's main image. I'm unsure which of these COPYs I used for ARM64, so I'm leaving both until I test it.
 
 ```
-COPY --from=golang:1.13-alpine /usr/local/go/ /usr/local/go/
-COPY --from=golang:stretch /usr/local/go/ /usr/local/go/
+COPY --from=golang /usr/local/go/ /usr/local/go/
 ENV PATH="/usr/local/go/bin:${PATH}"
 
 wget https://github.com/microsoft/go-sqlcmd/archive/refs/heads/main.zip
