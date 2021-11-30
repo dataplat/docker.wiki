@@ -107,7 +107,7 @@ popd
 Here's how I got `pwsh` for ARM64. I got it from the dotnet sdk container, as there's no powershell tag yet for arm64
 
 ```
-COPY --from=mcr.microsoft.com/powershell:7.2.0-arm32v7-ubuntu-bionic-20211116 /opt/microsoft/powershell /tmp
+COPY --from=mcr.microsoft.com/dotnet/sdk:3.1-bionic-arm64v8 /usr/share/powershell /bin
 ```
 
 ## TO DO
