@@ -74,7 +74,7 @@ docker push dbatools/sqlinstance:latest-arm64
 ```
 
 ```shell
-# do the same on my Windows machine but use the `amd64` tag
+# do the same on my Windows machine but use the amd64 tag
 docker push dbatools/sqlinstance:latest-amd64
 
 # Remove manifest cache just in case
