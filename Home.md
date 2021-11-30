@@ -49,12 +49,8 @@ Some of the best resources I found included:
 * [Multi-arch build and images, the simple way](https://www.docker.com/blog/multi-arch-build-and-images-the-simple-way/)
 
 Repos
-* [dbafromthecold
-/
-SqlServerAndContainersGuide](https://github.com/dbafromthecold/SqlServerAndContainersGuide/tree/master/Code/6.DockerCompose/Advanced)
-* [twright-msft
-/
-mssql-node-docker-demo-app](https://github.com/twright-msft/mssql-node-docker-demo-app)
+* [dbafromthecold/SqlServerAndContainersGuide](https://github.com/dbafromthecold/SqlServerAndContainersGuide/tree/master/Code/6.DockerCompose/Advanced)
+* [twright-msft/mssql-node-docker-demo-app](https://github.com/twright-msft/mssql-node-docker-demo-app)
 * [jessfraz/Dockerfiles](https://github.com/jessfraz/Dockerfiles)
 * [edemaine/kadira-compose](https://github.com/edemaine/kadira-compose)
 * [vicrem/mssql](https://github.com/vicrem/mssql/blob/master/docker-compose.yml)
@@ -94,7 +90,7 @@ docker manifest push docker.io/dbatools/sqlinstance:latest --purge
 
 You can easily [grab specific files](https://stackoverflow.com/a/59485924/2610398) from any image.
 
-Here's how I compiled sqlcmd on go using the files in `/usr/local/go` on go's main image. I'm unsure which of these COPYs I used for ARM64, so I'm leaving both until I test it.
+Here's how I compiled sqlcmd on go using the files in `/usr/local/go` on go's main image.
 
 ```
 COPY --from=golang /usr/local/go/ /usr/local/go/
