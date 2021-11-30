@@ -29,7 +29,7 @@ I've learned a _ton_ along the way and even added support for platform combinati
 Here are the highlights of things I learned in the past week:
 
 * You can [easily serve](https://www.docker.com/blog/multi-arch-build-and-images-the-simple-way/) multiple architectures under the same tag (`dbatools/sqlinstance:latest`), like x86, x64 and ARM.
-* Everything you do on a container before pushing it out to Docker Hub increases the size, including deleting a file because that instruction is kept in a layer. This makes it easy to bloat an image but there are ways around that.
+* Everything you do on a container before pushing it out to Docker Hub increases the size, including deleting a file because that instruction is kept in a layer. This makes it easy to bloat an image but [there are ways around that](https://github.com/sqlcollaborative/docker/blob/941c12c70f0cc843555e7aa45c9b2dc4e1399412/sqlinstance/Dockerfile#L38).
 * SQL Server Edge, which runs on ARM systems like Apple M1 and Raspberry pi, doesn't support `sqlcmd` yet but it does support PowerShell and [go](https://github.com/microsoft/go-sqlcmd/).
 * [/var/opt/mssql/mssql.conf](https://docs.microsoft.com/en-us/sql/linux/sql-server-linux-configure-mssql-conf#mssql-conf-format) is awesome and can replace a lot of manual config settings.
 * Using COPY is safer than ADD, but ADD is used a lot in tutorials.
