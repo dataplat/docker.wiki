@@ -35,7 +35,8 @@ Here are the highlights of things I learned in the past week:
 * Using COPY is safer than ADD, but ADD is used a lot in tutorials.
 * The last command in a Dockerfile should be an ENTRYPOINT and not a CMD. It makes it easier for end-user to interact in a way that I don't understand just yet.
 * `docker-compose` is out and `docker compose` is in, but `docker compose` only works on systems that support Docker Desktop for now. This means it is not yet available on Linux.
-* Environmental variables always don't work *inside* the container, so you need to [import them](https://github.com/potatoqualitee/docker/blob/main/sqlinstance/scripts/start-sql.sh#L1)
+* Environmental variables don't work *inside* the container build, so you need to [import them](https://github.com/potatoqualitee/docker/blob/main/sqlinstance/scripts/start-sql.sh#L1)
+* Environmental variables do, however, show up in the ENTRYPOINT
 * SQL Server [does not have the ability](https://github.com/microsoft/mssql-docker/issues/2) to execute a script on startup.
 * Mounting volumes may not work as expected on macOS, but [stackoverflow](https://stackoverflow.com/questions/55667800/mac-docker-volume-mount-using-osxfs-not-working) has a solution.
 * Be careful when building using `docker compose` from any directory outside of your repo. It adds files from the specified context, which is often your current working directory, so, for instance, don't execute from your $home directory. You can [read more here](https://ioactive.com/guest-blog-docker-hub-scanner-matias-sequeira/).
